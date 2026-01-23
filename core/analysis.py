@@ -1,3 +1,8 @@
+import sys
+import os
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from utils.preprocessing import *
 import numpy as np
 import matplotlib.pyplot as plt
@@ -22,40 +27,36 @@ class Analyser:
      Calcul global sur les presences dans les stades
      """
     def statium_global_stats(self):
-        attendance_agv = np.mean(data["Attendance"])
+        attendance_agv = np.mean(self.data["Attendance"])
 
-        attendance_max = np.max(data["Attendance"])
-        attendance_max_stadium_name = data["Venue"][data["Attendance"] == np.max(data["Attendance"])]
+        attendance_max = np.max(self.data["Attendance"])
+        attendance_max_stadium_name = self.data["Venue"][self.data["Attendance"] == np.max(self.data["Attendance"])]
 
 
-        attendance_min = np.min(data["Attendance"])
-        attendance_min_stadium_name = data["Venue"][data["Attendance"] == np.min(data["Attendance"])]
-
+        attendance_min = np.min(self.data["Attendance"])
+        attendance_min_stadium_name = self.data["Venue"][self.data["Attendance"] == np.min(self.data["Attendance"])]
         return [attendance_agv, attendance_max, attendance_max_stadium_name, attendance_min, attendance_min_stadium_name]
 
     def stadium_stats(self):
         stadium_list = []
         stadium_attendance_sum_list = []
 
-        for i in data["Venue"]:
-            if(i not in stadium_list):
+        for i in self.data["Venue"]:
+            if i not in stadium_list:
                 stadium_list.append(str(i))
-            else:
-                pass
 
-
-        for e in range(0,len(stadium_list)):
-            stadium_attendance_sum_list.append(np.sum(data["Attendance"][data["Venue"] == stadium_list[e]]))
+        for e in range(len(stadium_list)):
+            stadium_attendance_sum_list.append(np.sum(self.data["Attendance"][self.data["Venue"] == stadium_list[e]]))
 
         colors = sns.color_palette('viridis', len(stadium_list))
         plt.title('Nombre presence total par stade au cours de la competition', fontsize=16, fontweight='bold')
         plt.xlabel('Stades', fontsize=12)
         plt.ylabel('Supporters totals', fontsize=12)
-        plt.xticks(rotation=45, ha='right',)
-        plt.ylim()
-        plt.bar(stadium_list,stadium_attendance_sum_list, width=1, edgecolor="white", linewidth=0.7,color = colors)
+        plt.xticks(rotation=45, ha='right')
+        plt.bar(stadium_list, stadium_attendance_sum_list, width=1, edgecolor="white", linewidth=0.7, color=colors)
         plt.savefig("visualizations/stadium_attendance.png", bbox_inches='tight', dpi=300)
         plt.close()
+
 
     """
     ⚠️ | **Ce bout de code a été conçu avec l’aide d’une intelligence artificielle (ChatGPT)**
@@ -63,14 +64,13 @@ class Analyser:
     def team_stats(self):
         team_stats = {}
 
-        for i in range(len(data)):
-            team1 = data["Team1"][i]
-            team2 = data["Team2"][i]
+        for i in range(len(self.data)):
+            team1 = self.data["Team1"][i]
+            team2 = self.data["Team2"][i]
 
-            goals1, goals2 = map(int, data["Score (Team1 - Team2)"][i].split(" - "))
-
-            pos1 = float(data["Team 1 Possession percentage"][i])
-            pos2 = float(data["Team 2 Possession percentage"][i])
+            goals1, goals2 = map(int, self.data["Score (Team1 - Team2)"][i].split(" - "))
+            pos1 = float(self.data["Team 1 Possession percentage"][i])
+            pos2 = float(self.data["Team 2 Possession percentage"][i])
 
             # Initialisation des équipes
             for team, pos in [(team1, pos1), (team2, pos2)]:
@@ -132,7 +132,7 @@ class Analyser:
     def individual_stats(self):
         results = []
 
-        for team1_goals, team2_goals in zip(data["Goal Scorers Team 1"], data["Goal Scorers Team 2"]):
+        for team1_goals, team2_goals in zip(self.data["Goal Scorers Team 1"], self.data["Goal Scorers Team 2"]):
             results.extend(split_goals(team1_goals))
             results.extend(split_goals(team2_goals))
 
