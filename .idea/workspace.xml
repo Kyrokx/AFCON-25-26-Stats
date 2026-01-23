@@ -4,20 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+<<<<<<< HEAD
     <list default="true" id="9d1ba86f-e136-4976-83d4-535a7870d040" name="Changes" comment="🔨 | v1 commit">
       <change afterPath="$PROJECT_DIR$/utils/stuff.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/utils/preprocessing.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/preprocessing.py" afterDir="false" />
     </list>
+=======
+    <list default="true" id="9d1ba86f-e136-4976-83d4-535a7870d040" name="Changes" comment="" />
+>>>>>>> 48b4760fcae61a30c0006b25028397307368a8f0
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+<<<<<<< HEAD
   <component name="ChangesViewManager">
     <option name="groupingKeys">
       <option value="directory" />
     </option>
   </component>
+=======
+>>>>>>> 48b4760fcae61a30c0006b25028397307368a8f0
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -26,11 +33,14 @@
     </option>
   </component>
   <component name="Git.Settings">
+<<<<<<< HEAD
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
         <entry key="$PROJECT_DIR$" value="master" />
       </map>
     </option>
+=======
+>>>>>>> 48b4760fcae61a30c0006b25028397307368a8f0
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -70,7 +80,10 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "dart.analysis.tool.window.visible": "false",
+<<<<<<< HEAD
     "git-widget-placeholder": "main",
+=======
+>>>>>>> 48b4760fcae61a30c0006b25028397307368a8f0
     "run.code.analysis.last.selected.profile": "pProject Default"
   }
 }]]></component>
@@ -83,6 +96,7 @@
       <option name="presentableId" value="Default" />
       <updated>1769169400126</updated>
     </task>
+<<<<<<< HEAD
     <task id="LOCAL-00001" summary="🔨 | v1 commit">
       <option name="closed" value="true" />
       <created>1769179549917</created>
@@ -92,11 +106,16 @@
       <updated>1769179549917</updated>
     </task>
     <option name="localTasksCounter" value="2" />
+=======
+>>>>>>> 48b4760fcae61a30c0006b25028397307368a8f0
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+<<<<<<< HEAD
     <MESSAGE value=" | v1 commit" />
     <option name="LAST_COMMIT_MESSAGE" value=" | v1 commit" />
+=======
+>>>>>>> 48b4760fcae61a30c0006b25028397307368a8f0
   </component>
 </project>
