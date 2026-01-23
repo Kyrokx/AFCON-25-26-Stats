@@ -18,6 +18,11 @@ class Analyser:
     def __init__(self, data):
         self.data = data
 
+        
+        BASE_DIR = Path(__file__).resolve().parent.parent
+        self.VIS_DIR = BASE_DIR / "visualizations"
+        self.VIS_DIR.mkdir(exist_ok=True)
+
         self.stadium_stats()
         self.team_stat = self.team_stats()
         self.individual_stats = self.individual_stats()
@@ -54,7 +59,11 @@ class Analyser:
         plt.ylabel('Supporters totals', fontsize=12)
         plt.xticks(rotation=45, ha='right')
         plt.bar(stadium_list, stadium_attendance_sum_list, width=1, edgecolor="white", linewidth=0.7, color=colors)
-        plt.savefig("visualizations/stadium_attendance.png", bbox_inches='tight', dpi=300)
+        plt.savefig(
+            self.VIS_DIR / "stadium_attendance.png",
+            bbox_inches="tight",
+            dpi=300
+        )
         plt.close()
 
 
@@ -120,7 +129,11 @@ class Analyser:
                     f"{pos:.1f}%", ha='center', fontsize=9)
 
         plt.tight_layout()
-        plt.savefig(f"visualizations/team_stats.png", bbox_inches='tight', dpi=300)
+        plt.savefig(
+            self.VIS_DIR / "team_stats.png",
+            bbox_inches="tight",
+            dpi=300
+        )
         plt.close()
 
         return team_stats
@@ -151,5 +164,5 @@ class Analyser:
 
 
 if __name__ == "__main__":
-    data = preprocess_data(path='data/afcon_2025_2026_dataset.csv')
+    data = preprocess_data()
     analyser = Analyser(data)
