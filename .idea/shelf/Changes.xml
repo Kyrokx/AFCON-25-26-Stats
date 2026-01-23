@@ -1,0 +1,14 @@
+<changelist name="Changes" date="1769179325880" recycled="false">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/shelved.patch" />
+  <option name="DESCRIPTION" value="Changes" />
+  <binary>
+    <option name="BEFORE_PATH" value="visualizations/stadium_attendance.png" />
+    <option name="AFTER_PATH" value="visualizations/stadium_attendance.png" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/stadium_attendance.png" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="visualizations/team_stats.png" />
+    <option name="AFTER_PATH" value="visualizations/team_stats.png" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/team_stats.png" />
+  </binary>
+</changelist>
