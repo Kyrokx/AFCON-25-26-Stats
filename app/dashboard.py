@@ -5,11 +5,12 @@ import seaborn as sns
 import sys
 import os
 
-from utils.stuff import get_flag
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from utils.preprocessing import *
 from core.analysis import Analyser
+from utils.stuff import get_flag
+
 
 folder = Path("visualizations")
 
